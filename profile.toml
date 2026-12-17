@@ -62,8 +62,8 @@ slug  = "biosimulations"
 title = "BioSimulations Platform"
 kind  = "Professional · Backend & Security"
 icon  = "shield"
-description = "Backend services for running and verifying reproducible biological simulations: Auth0/OIDC sign-in, JWT validation with a resilient JWKS cache, and composable role-based authorization."
-tags  = ["Python", "FastAPI", "Auth0 / OIDC", "Kubernetes"]
+description = "Backend services for running and verifying reproducible biological simulations: Auth0/OIDC sign-in, role-based authorization, typed simulator APIs, and durable verification reports."
+tags  = ["Python", "FastAPI", "Auth0 / OIDC", "Temporal", "MongoDB"]
 url   = "https://github.com/biosimulations/platform"
 
 [[projects]]
@@ -71,7 +71,7 @@ slug  = "compose-api"
 title = "Compose API"
 kind  = "Professional · Developer Tooling"
 icon  = "terminal"
-description = "A command-line client for biological workflows and co-simulations: browser PKCE sign-in, an SSH-friendly device flow, and sessions kept in the OS keychain."
+description = "A command-line client for biological workflows and co-simulations on Linux, macOS and Windows: browser PKCE sign-in, an SSH-friendly device flow, and sessions kept in the OS keychain."
 tags  = ["Python", "FastAPI", "OAuth", "CLI"]
 url   = "https://github.com/biosimulations/compose-api"
 

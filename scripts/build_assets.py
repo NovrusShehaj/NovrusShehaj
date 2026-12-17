@@ -15,6 +15,7 @@ from svgkit import (ICON_GRADIENT_ID, MONO, MONO_EM, ROOT, SANS, animate_attr, b
 SECTIONS = [
     ("about", "About Me", "user"),
     ("work", "Featured Work", "code"),
+    ("recent", "Recent Contributions", "pr"),
     ("trophies", "Achievements", "trophy"),
     ("stats", "GitHub Analytics", "chart"),
     ("snake", "Contribution Snake", "grid"),

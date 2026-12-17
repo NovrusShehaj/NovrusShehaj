@@ -87,9 +87,9 @@ what_i_do:
   - 🤖 Applied AI & edge inference
 
 recent_work:
-  - OIDC sign-in + RBAC for BioSimulations
-  - PKCE & device-flow login, Compose API
-  - Terminal-first workspaces (PineVim)
+  - Durable verification reports, BioSimulations
+  - Typed simulators & precheck API endpoints
+  - Cross-platform Compose API CLI sign-in
 
 philosophy: "Easy to use. Hard to break."
 ```
@@ -101,6 +101,7 @@ philosophy: "Easy to use. Hard to break."
 
 - 🔐 **Securing** research platforms with OIDC, JWT & RBAC
 - ⚙️ **Building** reliable backend APIs in Python & FastAPI
+- 🧬 **Keeping** simulation results durable with Temporal & MongoDB
 - 🛠️ **Shipping** CLIs and tools developers enjoy using
 - 🤖 **Exploring** edge AI and security-focused LLMs
 - 🌱 **Contributing** to open-source scientific software
@@ -130,13 +131,33 @@ philosophy: "Easy to use. Hard to break."
 <img src="./assets/section-work.svg" height="48" alt="Featured Work"/>
 
 <div align="center">
-  <a href="https://github.com/biosimulations/platform"><img src="./assets/project-biosimulations.svg" width="49%" alt="BioSimulations Platform — Auth0/OIDC sign-in, JWT validation with a resilient JWKS cache, role-based authorization"/></a>
-  <a href="https://github.com/biosimulations/compose-api"><img src="./assets/project-compose-api.svg" width="49%" alt="Compose API — CLI with browser PKCE sign-in, SSH-friendly device flow, keychain sessions"/></a>
+  <a href="https://github.com/biosimulations/platform"><img src="./assets/project-biosimulations.svg" width="49%" alt="BioSimulations Platform — Auth0/OIDC sign-in, role-based authorization, typed simulator APIs and durable verification reports"/></a>
+  <a href="https://github.com/biosimulations/compose-api"><img src="./assets/project-compose-api.svg" width="49%" alt="Compose API — CLI for Linux, macOS and Windows with browser PKCE sign-in, SSH-friendly device flow, keychain sessions"/></a>
   <a href="https://github.com/NovrusShehaj/EdgeAI-Sentinel"><img src="./assets/project-edgeai-sentinel.svg" width="49%" alt="EdgeAI Sentinel — YOLOv8 training, ONNX export, token-secured inference API, Prometheus monitoring"/></a>
   <a href="https://github.com/NovrusShehaj/Gemma4-CyberAi"><img src="./assets/project-gemma4-cyberai.svg" width="49%" alt="Gemma4-CyberAi — defensive-security assistant on Gemma via Ollama with CLI, API, web UI and eval harness"/></a>
   <a href="https://github.com/NovrusShehaj/endpoint-automation"><img src="./assets/project-endpointctl.svg" width="49%" alt="endpointctl — cross-platform endpoint health and security posture scanner"/></a>
   <a href="https://github.com/NovrusShehaj/PineVim"><img src="./assets/project-pinevim.svg" width="49%" alt="PineVim — Pi coding agent beside Neovim in a private tmux workspace"/></a>
 </div>
+
+<br/>
+
+<img src="./assets/divider.svg" width="100%" alt=""/>
+
+<br/>
+
+<!-- ═══════════════════════════ 🔀 RECENT CONTRIBUTIONS ═════════════════════════ -->
+
+<img src="./assets/section-recent.svg" height="48" alt="Recent Contributions"/>
+
+| When | Project | What changed |
+| :--- | :--- | :--- |
+| Dec 2026 | **BioSimulations Platform** | Moved the simulators pages and run precheck onto typed, cached, rate-limited Platform API endpoints, replacing browser calls to legacy services ([#166](https://github.com/biosimulations/platform/pull/166)) |
+| Dec 2026 | **BioSimulations Platform** | Verification reports are now saved to MongoDB, so results stay readable after Temporal's history expires ([#167](https://github.com/biosimulations/platform/pull/167)) |
+| Dec 2026 | **BioSimulations Platform** | Released and deployed [backend 0.11.0](https://github.com/biosimulations/platform/releases/tag/backend-v0.11.0) and [frontend 0.5.0](https://github.com/biosimulations/platform/releases/tag/frontend-v0.5.0) |
+| Oct 2026 | **Compose API** | Unified the CLI, with Auth0 sign-in, OS-keychain sessions and CI on Linux, macOS and Windows ([#319](https://github.com/biosimulations/compose-api/pull/319), [#321](https://github.com/biosimulations/compose-api/pull/321), [#322](https://github.com/biosimulations/compose-api/pull/322)) |
+| Oct 2026 | **BioSimulations Platform** | Opened verification to anonymous callers, with a paginated ledger and bounded uploads and requests ([#120](https://github.com/biosimulations/platform/pull/120)) |
+| In review | **Virtual Cell** | Color and color-blindness audit of the VCell GUI against WCAG 2.1, with nine follow-up issues filed ([#2141](https://github.com/virtualcell/vcell/pull/2141)) |
+| In review | **Hermes Agent** | Desktop fix for per-bot MCP setup, and a correction to the developer testing docs ([#135321](https://github.com/NousResearch/hermes-agent/pull/135321), [#135284](https://github.com/NousResearch/hermes-agent/pull/135284)) |
 
 <br/>
 
@@ -220,6 +241,7 @@ philosophy: "Easy to use. Hard to break."
   <a href="https://nodejs.org/"><img src="https://skillicons.dev/icons?i=nodejs&theme=dark" alt="Node.js" title="Node.js"/></a>
   <a href="https://www.postgresql.org/"><img src="https://skillicons.dev/icons?i=postgres&theme=dark" alt="PostgreSQL" title="PostgreSQL"/></a>
   <a href="https://www.sqlite.org/"><img src="https://skillicons.dev/icons?i=sqlite&theme=dark" alt="SQLite" title="SQLite"/></a>
+  <a href="https://www.mongodb.com/"><img src="https://skillicons.dev/icons?i=mongodb&theme=dark" alt="MongoDB" title="MongoDB"/></a>
 </p>
 
 <h4>🔐 Security & Identity</h4>
@@ -235,6 +257,8 @@ philosophy: "Easy to use. Hard to break."
 <p>
   <a href="https://react.dev/"><img src="https://skillicons.dev/icons?i=react&theme=dark" alt="React" title="React"/></a>
   <a href="https://nextjs.org/"><img src="https://skillicons.dev/icons?i=nextjs&theme=dark" alt="Next.js" title="Next.js"/></a>
+  <a href="https://vuejs.org/"><img src="https://skillicons.dev/icons?i=vue&theme=dark" alt="Vue" title="Vue"/></a>
+  <a href="https://nuxt.com/"><img src="https://skillicons.dev/icons?i=nuxtjs&theme=dark" alt="Nuxt" title="Nuxt"/></a>
   <a href="https://tailwindcss.com/"><img src="https://skillicons.dev/icons?i=tailwind&theme=dark" alt="Tailwind CSS" title="Tailwind CSS"/></a>
   <a href="https://threejs.org/"><img src="https://skillicons.dev/icons?i=threejs&theme=dark" alt="Three.js" title="Three.js"/></a>
   <a href="https://www.electronjs.org/"><img src="https://skillicons.dev/icons?i=electron&theme=dark" alt="Electron" title="Electron"/></a>
@@ -286,8 +310,9 @@ philosophy: "Easy to use. Hard to break."
 <div align="center">
   <img src="https://img.shields.io/badge/%F0%9F%94%90_Auth_%26_Identity-OAuth_%C2%B7_OIDC_%C2%B7_PKCE-00F5A0?style=for-the-badge&labelColor=1E2B3C" alt="Auth & Identity: OAuth, OIDC, PKCE"/>
   <img src="https://img.shields.io/badge/%F0%9F%A7%AC_Reproducible_Science-BioSimulations-00D9F5?style=for-the-badge&labelColor=1E2B3C" alt="Reproducible Science: BioSimulations"/>
-  <img src="https://img.shields.io/badge/%F0%9F%A4%96_Edge_AI-YOLOv8_%C2%B7_ONNX-3D8BFF?style=for-the-badge&labelColor=1E2B3C" alt="Edge AI: YOLOv8, ONNX"/>
+  <img src="https://img.shields.io/badge/%E2%8F%B1%EF%B8%8F_Durable_Workflows-Temporal_%C2%B7_MongoDB-FFB547?style=for-the-badge&labelColor=1E2B3C" alt="Durable Workflows: Temporal, MongoDB"/>
   <br/>
+  <img src="https://img.shields.io/badge/%F0%9F%A4%96_Edge_AI-YOLOv8_%C2%B7_ONNX-3D8BFF?style=for-the-badge&labelColor=1E2B3C" alt="Edge AI: YOLOv8, ONNX"/>
   <img src="https://img.shields.io/badge/%F0%9F%9B%A1%EF%B8%8F_Security_AI-Gemma_%C2%B7_Ollama-A78BFA?style=for-the-badge&labelColor=1E2B3C" alt="Security AI: Gemma, Ollama"/>
   <img src="https://img.shields.io/badge/%F0%9F%A6%80_Exploring-Rust_%C2%B7_Swift-FF5C8A?style=for-the-badge&labelColor=1E2B3C" alt="Exploring: Rust, Swift"/>
 </div>

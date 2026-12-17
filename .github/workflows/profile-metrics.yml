@@ -44,6 +44,7 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           outputs: |
             dist/snake-dark.svg?color_snake=#00D9F5&color_dots=#15233A,#0A5C47,#0B8F6A,#00C389,#00F5A0
             dist/snake-light.svg?color_snake=#3D8BFF&color_dots=#EBEDF0,#9BE9C9,#4FD6A6,#10B981,#047857

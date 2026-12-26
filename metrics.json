@@ -1,0 +1,82 @@
+{
+  "created": "2021-02-03",
+  "today": "2026-12-26",
+  "total_all_time": 4611,
+  "first_day": "2021-02-03",
+  "current": {
+    "length": 20,
+    "start": "2026-12-07",
+    "end": "2026-12-26"
+  },
+  "longest": {
+    "length": 27,
+    "start": "2026-09-27",
+    "end": "2026-10-23"
+  },
+  "year": {
+    "contributions": 4349,
+    "commits": 4020,
+    "prs": 228,
+    "issues": 30,
+    "reviews": 34,
+    "private": 0,
+    "repos_contributed": 41
+  },
+  "all_time": {
+    "totalCommitContributions": 4238,
+    "totalPullRequestContributions": 231,
+    "totalIssueContributions": 30,
+    "totalPullRequestReviewContributions": 34
+  },
+  "active_days": 132,
+  "days_in_year": 365,
+  "weekdays": [
+    695,
+    790,
+    803,
+    846,
+    790,
+    242,
+    183
+  ],
+  "languages": [
+    [
+      "Python",
+      41.62694734829962
+    ],
+    [
+      "C++",
+      23.29688719216863
+    ],
+    [
+      "TypeScript",
+      6.404935090081443
+    ],
+    [
+      "JavaScript",
+      5.9384228668401775
+    ],
+    [
+      "CMake",
+      4.668434797546633
+    ],
+    [
+      "C",
+      4.480551866052314
+    ],
+    [
+      "Shell",
+      4.074877829889608
+    ],
+    [
+      "Rust",
+      3.6453094513696733
+    ]
+  ],
+  "public_repos": 17,
+  "stars": 0,
+  "years_on_github": 5.89,
+  "language_count": 15,
+  "extra": {},
+  "generated_at": "2026-12-26T11:02:48+00:00"
+}

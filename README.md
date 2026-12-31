@@ -15,6 +15,7 @@
   Content + colors live in profile.toml.
   ./assets/*.svg  → python3 scripts/build_assets.py
   live stat cards → .github/workflows/profile-metrics.yml (daily → `output` branch)
+  public metrics workflow / offline checks → docs/profile-metrics.md
 -->
 
 <div align="center">

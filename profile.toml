@@ -112,9 +112,8 @@ tags  = ["TypeScript", "Node.js", "Neovim", "tmux"]
 url   = "https://github.com/NovrusShehaj/PineVim"
 
 [metrics]
-# Languages from repos you own (forks excluded). Private repos are only counted
-# when this is true AND the token can see them (a PAT in METRICS_TOKEN).
-include_private_languages = false
+# Languages from public repos you own (forks excluded). Private repository
+# languages are deliberately not supported in the published profile.
 exclude_languages = ["Jupyter Notebook", "Jinja", "Mako", "Edge", "Procfile"]
 languages_count   = 8
 

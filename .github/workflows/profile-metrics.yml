@@ -4,8 +4,7 @@
 # ║  activity, trophies, quote) and the contribution snake, then publishes   ║
 # ║  them to the `output` branch that README.md reads from.                  ║
 # ║                                                                          ║
-# ║  Optional: add a fine-grained PAT as the METRICS_TOKEN secret to count   ║
-# ║  private contributions/languages (see profile.toml → [metrics]).         ║
+# ║  Public profile data only. No personal access token is supplied.          ║
 # ╚══════════════════════════════════════════════════════════════════════════╝
 
 name: Profile metrics
@@ -18,11 +17,11 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "tests/**"
       - "profile.toml"
       - ".github/workflows/profile-metrics.yml"
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: profile-metrics
@@ -30,30 +29,60 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Offline profile regressions
+        run: python3 -m unittest discover -s tests -v
 
       - name: Build stat cards
         env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build_metrics.py --out dist
 
       - name: Generate contribution snake
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
-          github_token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          github_token: ${{ github.token }}
           outputs: |
             dist/snake-dark.svg?color_snake=#00D9F5&color_dots=#15233A,#0A5C47,#0B8F6A,#00C389,#00F5A0
             dist/snake-light.svg?color_snake=#3D8BFF&color_dots=#EBEDF0,#9BE9C9,#4FD6A6,#10B981,#047857
 
-      - name: List generated files
-        run: ls -la dist
+      - name: Verify expected public outputs
+        run: python3 scripts/check_metrics_output.py dist
+
+      - name: Upload generated profile assets
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-profile-metrics
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download this run's generated assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-profile-metrics
+          path: dist
 
       - name: Publish to output branch
-        uses: crazy-max/ghaction-github-pages@v5
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
@@ -61,4 +90,4 @@ jobs:
           jekyll: false
           commit_message: "chore: refresh profile metrics"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}

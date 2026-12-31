@@ -32,7 +32,7 @@ WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 COLLECTION_FIELDS = """
   totalCommitContributions totalIssueContributions totalPullRequestContributions
-  totalPullRequestReviewContributions restrictedContributionsCount
+  totalPullRequestReviewContributions
   contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
 """
 
@@ -66,23 +66,22 @@ def graphql(query: str, variables: dict, token: str) -> dict:
     raise SystemExit("GitHub API kept failing")
 
 
-def fetch(login: str, token: str, include_private: bool) -> dict:
-    privacy = "" if include_private else ", privacy: PUBLIC"
+def fetch(login: str, token: str) -> dict:
     repos, cursor, created = [], None, None
     while True:
         data = graphql(f"""
           query($login: String!, $cursor: String) {{ user(login: $login) {{
             createdAt
-            repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $cursor{privacy}) {{
+            repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $cursor, privacy: PUBLIC) {{
               pageInfo {{ hasNextPage endCursor }}
-              nodes {{ name stargazerCount
+              nodes {{ isPrivate stargazerCount
                 languages(first: 15, orderBy: {{field: SIZE, direction: DESC}}) {{ edges {{ size node {{ name }} }} }} }}
             }} }} }}""", {"login": login, "cursor": cursor}, token)
         user = data["user"]
         if user is None:
             raise SystemExit(f"GitHub user {login!r} not found")
         created = user["createdAt"]
-        repos += user["repositories"]["nodes"]
+        repos += [repo for repo in user["repositories"]["nodes"] if repo["isPrivate"] is False]
         page = user["repositories"]["pageInfo"]
         if not page["hasNextPage"]:
             break
@@ -224,7 +223,6 @@ def aggregate(raw: dict, cfg: dict) -> Metrics:
             "prs": last["totalPullRequestContributions"],
             "issues": last["totalIssueContributions"],
             "reviews": last["totalPullRequestReviewContributions"],
-            "private": last["restrictedContributionsCount"],
             "repos_contributed": last["totalRepositoriesWithContributedCommits"],
         },
         all_time=dict(all_time),
@@ -601,10 +599,11 @@ def main() -> None:
     cfg = load_config()
     T = load_theme(cfg)
     login = args.user or cfg["profile"]["username"]
-    include_private = bool(cfg["metrics"].get("include_private_languages", False))
+    if cfg["metrics"].get("include_private_languages", False):
+        sys.exit("Private repository metrics are not supported in public profile output.")
 
     print(f"Fetching GitHub data for {login} …")
-    m = aggregate(fetch(login, token, include_private), cfg)
+    m = aggregate(fetch(login, token), cfg)
     out: Path = args.out
     write(out / "stats.svg", stats_card(m, T))
     write(out / "streak.svg", streak_card(m, T))

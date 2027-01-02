@@ -1,0 +1,82 @@
+{
+  "created": "2021-02-03",
+  "today": "2027-01-02",
+  "total_all_time": 6442,
+  "first_day": "2021-02-03",
+  "current": {
+    "length": 27,
+    "start": "2026-12-07",
+    "end": "2027-01-02"
+  },
+  "longest": {
+    "length": 27,
+    "start": "2026-09-27",
+    "end": "2026-10-23"
+  },
+  "year": {
+    "contributions": 6180,
+    "commits": 5491,
+    "prs": 491,
+    "issues": 33,
+    "reviews": 98,
+    "private": 0,
+    "repos_contributed": 46
+  },
+  "all_time": {
+    "totalCommitContributions": 5709,
+    "totalPullRequestContributions": 494,
+    "totalIssueContributions": 33,
+    "totalPullRequestReviewContributions": 98
+  },
+  "active_days": 142,
+  "days_in_year": 365,
+  "weekdays": [
+    1138,
+    997,
+    940,
+    1342,
+    895,
+    542,
+    326
+  ],
+  "languages": [
+    [
+      "Python",
+      39.026644130304014
+    ],
+    [
+      "C++",
+      22.161022554497247
+    ],
+    [
+      "TypeScript",
+      6.806220487583437
+    ],
+    [
+      "Makefile",
+      6.744641109513069
+    ],
+    [
+      "JavaScript",
+      5.16040318698446
+    ],
+    [
+      "CMake",
+      4.659474737889789
+    ],
+    [
+      "C",
+      4.639184645510349
+    ],
+    [
+      "Shell",
+      3.5270236349136446
+    ]
+  ],
+  "public_repos": 18,
+  "stars": 0,
+  "years_on_github": 5.91,
+  "language_count": 15,
+  "extra": {},
+  "generated_at": "2027-01-02T11:34:33+00:00"
+}
